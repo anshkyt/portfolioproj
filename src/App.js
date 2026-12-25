@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowDown, ArrowUpRight, CodeXml, AudioLines, Pill, ChartSpline, Moon, Sun } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowDown, ArrowUpRight, AudioLines, Pill, ChartSpline } from 'lucide-react';
 
 const projects = [
   [AudioLines, 'Trialo', 'Fall 2026', 'HackRU · Regeneron track winner', 'Scan a QR code to start a voice interview for a clinical trial. I built the branching conversation and mapped synthetic patient answers to screening criteria, flagging uncertain cases for human review.', 'Next.js · TypeScript · Supabase · ElevenLabs'],
@@ -71,13 +71,25 @@ function Contact() {
 }
 
 export default function Portfolio() {
-  const [dark,setDark] = useState(false);
-  return <div className={dark?'dark':''} id="top">
+  useEffect(() => {
+    if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      }
+    });
+    const blocks = document.querySelectorAll('main h2, article, details, #about, footer');
+    blocks.forEach(block => observer.observe(block));
+    return () => observer.disconnect();
+  }, []);
+  return <div id="top">
     <header>
       <nav>
-        <a className="brand" href="#top"><CodeXml/> Ansh Krishna</a>
+        <a className="brand" href="#top">Ansh Krishna</a>
         <div className="links"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#about">About</a></div>
-        <button aria-label="Toggle dark mode" aria-pressed={dark} onClick={()=>setDark(!dark)}>{dark?<Sun/>:<Moon/>}</button>
         <a className="cta" href="#contact">Let’s talk <ArrowUpRight/></a>
       </nav>
       <div className="intro">
