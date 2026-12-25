@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, AudioLines, Pill, ChartSpline } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, AudioLines, Pill, ChartSpline, PackageOpen } from 'lucide-react';
 
 const projects = [
+  [PackageOpen, 'OrderListify', 'Web app + extension', 'From order email to eBay listing', 'I built a tool that turns order confirmation emails into eBay listing drafts. Sellers can import an email, review the item details and use a Chrome or Edge extension to fill in the listing form before publishing.', 'JavaScript · Node.js · Gmail API · Google OAuth', 'https://orderlistify.com/signin'],
   [AudioLines, 'Trialo', 'Fall 2026', 'HackRU · Regeneron track winner', 'Scan a QR code to start a voice interview for a clinical trial. I built the branching conversation and mapped synthetic patient answers to screening criteria, flagging uncertain cases for human review.', 'Next.js · TypeScript · Supabase · ElevenLabs', 'https://trialo-regen.netlify.app/portal/sign-in?redirect_url=https%3A%2F%2Ftrialo-regen.netlify.app%2F'],
   [ChartSpline, 'Intellistock', 'Feb 2026', '36% faster calculations', 'I built a stock analyzer that cleans 30 days of market data and calculates a 14-period relative strength index. Vectorizing the calculation in Pandas cut processing time by 36% compared with a loop.', 'Python · Flask · Pandas · yfinance', 'https://intellistock-ai.vercel.app/'],
   [Pill, 'MedTrack', 'Dec 2025', '90 days of medication history', 'I built an interactive dashboard that shows how often people take their medication over time. Eight API endpoints handle authenticated requests and validate records before the server calculates adherence.', 'React · Flask · SQLAlchemy · JWT · Chart.js', 'https://medtrack-app-eta.vercel.app/dashboard']
