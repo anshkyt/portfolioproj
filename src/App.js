@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight, AudioLines, Pill, ChartSpline } from 'lucide-r
 const projects = [
   [AudioLines, 'Trialo', 'Fall 2026', 'HackRU · Regeneron track winner', 'Scan a QR code to start a voice interview for a clinical trial. I built the branching conversation and mapped synthetic patient answers to screening criteria, flagging uncertain cases for human review.', 'Next.js · TypeScript · Supabase · ElevenLabs'],
   [ChartSpline, 'Intellistock', 'Feb 2026', '36% faster calculations', 'I built a stock analyzer that cleans 30 days of market data and calculates a 14-period relative strength index. Vectorizing the calculation in Pandas cut processing time by 36% compared with a loop.', 'Python · Flask · Pandas · yfinance'],
-  [Pill, 'MedTrack', 'Dec 2025', '90 days of medication history', 'I built an interactive dashboard that shows how often people take their medication over time. Eight API endpoints handle authenticated requests and validate records before the server calculates adherence.', 'React · Flask · SQLAlchemy · JWT · Chart.js']
+  [Pill, 'MedTrack', 'Dec 2025', '90 days of medication history', 'I built an interactive dashboard that shows how often people take their medication over time. Eight API endpoints handle authenticated requests and validate records before the server calculates adherence.', 'React · Flask · SQLAlchemy · JWT · Chart.js', 'https://medtrack-app-eta.vercel.app/dashboard']
 ];
 
 const jobs = [
@@ -101,9 +101,10 @@ export default function Portfolio() {
     </header>
     <main>
       <section id="work"><h2>Selected projects</h2>
-        <div className="cards">{projects.map(([Icon,name,date,result,description,stack])=>
+        <div className="cards">{projects.map(([Icon,name,date,result,description,stack,liveUrl])=>
           <article key={name}><div className="art"><Icon size={96} strokeWidth={1.4}/><small>{date}</small></div>
             <h3>{name}</h3><strong>{result}</strong><p>{description}</p><small>{stack}</small>
+            {liveUrl && <a className="live-link" href={liveUrl} target="_blank" rel="noopener noreferrer">View live dashboard <ArrowUpRight size={19} aria-hidden="true"/></a>}
           </article>)}</div>
       </section>
       <section id="experience"><h2>Experience</h2>
