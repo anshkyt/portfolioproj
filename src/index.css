@@ -1,13 +1,75 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.5 Arial,sans-serif}
+#top{background:#faf9f6;color:#101010}
+#top.dark,footer,.intro{background:#090909;color:white}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+button,.cta,.brand,.links,.actions,nav{display:flex;align-items:center;gap:10px}
+button,.cta{border:0;border-radius:40px;padding:14px 23px;background:white;color:black;font-weight:bold;transition:transform .25s}
+button:hover,.cta:hover{transform:translateY(-3px);text-decoration:none;background:#bdf4ff}
+header{background:center/cover url('./code.png');padding:2.3vw 4vw 6vw;min-height:56vw}
+nav{justify-content:space-between;color:white;font-weight:bold;text-shadow:0 1px 6px #38225799}
+nav button{padding:12px}
+nav .cta{background:black;color:white;text-shadow:none}
+nav .cta:hover{background:#333}
+.brand{font-size:clamp(20px,2vw,36px);letter-spacing:-.06em}
+.brand svg{background:white;color:black;border-radius:50%;padding:7px;width:44px;height:44px}
+.links{margin:auto;gap:3vw;color:black;text-shadow:none}
+.intro{margin:5vw 0 0 auto;width:42vw;padding:3.3vw}
+h1,h2,h3{line-height:.97;letter-spacing:-.065em;margin:0;font-weight:500}
+h1{font-size:7vw}
+h1 span{color:#68e3ff}
+.intro p,#about p{font-size:clamp(18px,1.56vw,30px);letter-spacing:-.025em;line-height:1.35}
+.actions{gap:2vw;margin-top:3vw;font-weight:bold}
+main,footer{padding:0 5vw}
+section{padding:7vw 0;border-bottom:1px solid #8886}
+h2{font-size:clamp(42px,6vw,120px);margin-bottom:4vw}
+.cards,footer,#about{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw}
+.art{aspect-ratio:1.5;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#d7c2ff,#ffbde2);color:black;overflow:hidden}
+article:nth-child(2) .art{background:linear-gradient(135deg,#9deaf9,#859bff)}
+article:last-child .art{background:linear-gradient(135deg,#ffcbac,#f797cb)}
+.art small{position:absolute;top:12px;left:16px}
+.art svg{transition:transform .4s}
+article:hover svg{transform:rotate(-10deg) scale(1.2)}
+h3{font-size:clamp(35px,3.5vw,80px);margin:28px 0 16px}
+small{font-size:14px}
+summary{cursor:pointer;display:grid;grid-template-columns:1.3fr 1fr 180px 24px;align-items:center;padding:24px 0;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:30px}
+details[open] summary:after{content:'−'}
+details{border-top:1px solid #8886}
+details p{max-width:720px;margin:0 0 32px}
+b{font-size:clamp(22px,2.4vw,54px);letter-spacing:-.045em}
+#about{grid-template-columns:1fr 1.5fr;align-items:center;gap:7vw}
+img{width:100%;max-height:540px;object-fit:cover}
+footer{padding-block:6vw;grid-template-columns:1fr 1fr}
+input,textarea{display:block;background:none;color:white;width:100%;border:0;border-bottom:1px solid #999;font:inherit;margin-bottom:22px;padding:9px 0}
+@media(max-width:900px){
+.intro{width:46vw}
+.actions{font-size:15px}
+summary{grid-template-columns:1fr 30px;gap:3px}
+summary:after{grid-column:2;grid-row:1/4}
+.cards{grid-template-columns:1fr}
+article{margin-bottom:30px}
+.art{aspect-ratio:2.4}
 }
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@media(max-width:740px){
+header{background-size:auto 109vw;background-position:left top;background-repeat:no-repeat;background-color:#090909;padding:16px 0 0}
+nav{flex-wrap:wrap;padding:0 4vw;gap:6px}
+.brand{margin-right:auto;font-size:18px}
+.brand svg,nav button{width:34px;height:34px;padding:6px}
+nav .cta{padding:6px 11px;font-size:14px}
+.links{order:4;width:100%;justify-content:space-evenly;font-size:15px;background:#ffffffdf;border-radius:40px;padding:7px;margin-top:6px}
+.intro{margin:calc(99vw - 100px) 0 0;width:100%;padding:8vw 6vw 10vw}
+h1{font-size:15.5vw}
+.actions{gap:6vw;margin-top:26px}
+section,footer{padding-block:52px}
+h2{margin-bottom:32px}
+footer,#about{grid-template-columns:1fr;gap:30px}
+.art{aspect-ratio:1.65}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*{transition:none!important}
 }
