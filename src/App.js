@@ -144,7 +144,7 @@ export default function Portfolio() {
       </nav>
       <div className="intro">
         <TypingHeadline/>
-        <p>I’m Ansh Krishna, a computer science student at Rutgers. I build healthcare software and conversational AI tools.</p>
+        <p>I’m Ansh Krishna, a computer science student at Rutgers. I build full-stack apps, automate repetitive tasks, and use AI and data analysis to solve everyday problems.</p>
         <div className="actions"><a className="cta" href="#work">View projects <ArrowDown/></a>
         <a href="/resume2026.pdf" target="_blank" rel="noreferrer">Résumé ↗</a></div>
       </div>
@@ -163,7 +163,7 @@ export default function Portfolio() {
       </section>
       <section id="about"><img src="/me.jpg" alt="Ansh Krishna" loading="lazy"/>
         <div><h2>About me</h2><p>I’m studying computer science at Rutgers University in New Brunswick, New Jersey, with graduation expected in 2027.</p>
-        <p>At MedLife Pharmacy, I work on the systems behind prescriptions and inventory. In my own projects, I explore how voice interfaces and data visualization can help people navigate healthcare.</p>
+        <p>I like working across the stack, from speeding up database queries to designing the screens people use every day. I’ve built tools that turn order emails into eBay listing drafts, analyze stock trends, and guide people through interviews using conversational AI.</p>
         <strong>My toolkit</strong><p>Python, Java, TypeScript, JavaScript, SQL, React, Next.js, Flask, PostgreSQL, Supabase, Pandas, NumPy and Git.</p></div>
       </section>
     </main>
