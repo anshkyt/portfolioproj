@@ -71,6 +71,55 @@ function Contact() {
   </footer>;
 }
 
+const roles = ['Full-stack developer', 'Software developer', 'AI developer', 'Data analyst'];
+
+function TypingHeadline() {
+  const [text, setText] = useState(roles[0]);
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+
+    function restart() {
+      clearTimeout(timer);
+      let index = 0;
+      let length = roles[0].length;
+      let deleting = true;
+      setText(roles[0]);
+      if (motion.matches) return;
+
+      function tick() {
+        length += deleting ? -1 : 1;
+        setText(roles[index].slice(0, length));
+        if (length === 0) {
+          index = (index + 1) % roles.length;
+          deleting = false;
+          timer = setTimeout(tick, 250);
+        } else if (length === roles[index].length) {
+          deleting = true;
+          timer = setTimeout(tick, 2300);
+        } else {
+          timer = setTimeout(tick, deleting ? 42 : 90);
+        }
+      }
+      timer = setTimeout(tick, 2300);
+    }
+
+    restart();
+    motion.addEventListener('change', restart);
+    return () => {
+      clearTimeout(timer);
+      motion.removeEventListener('change', restart);
+    };
+  }, []);
+
+  return (
+    <h1 aria-label="Full-stack software developer working in AI and data analytics">
+      <span aria-hidden="true" className="typed">{text.replace(' ', '\n')}{roles.includes(text) && <span className="period">.</span>}</span>
+    </h1>
+  );
+}
+
 export default function Portfolio() {
   useEffect(() => {
     if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -94,7 +143,7 @@ export default function Portfolio() {
         <a className="cta" href="#contact">Let’s talk <ArrowUpRight/></a>
       </nav>
       <div className="intro">
-        <h1>Full-stack<br/>developer<span>.</span></h1>
+        <TypingHeadline/>
         <p>I’m Ansh Krishna, a computer science student at Rutgers. I build healthcare software and conversational AI tools.</p>
         <div className="actions"><a className="cta" href="#work">View projects <ArrowDown/></a>
         <a href="/resume2026.pdf" target="_blank" rel="noreferrer">Résumé ↗</a></div>

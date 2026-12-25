@@ -16,8 +16,14 @@ nav .cta:hover{background:#913be6}
 .links{margin:auto;gap:3vw;color:white;text-shadow:none}
 .intro{margin:5vw 0 0 auto;width:42vw;padding:3.3vw}
 h1,h2,h3{line-height:.97;letter-spacing:-.065em;margin:0;font-weight:500}
-h1{font-size:7vw}
-h1 span{color:#bd78ff}
+h1{font-size:7vw;height:1.94em}
+.typed{white-space:pre}
+.period{color:#bd78ff}
+@media(prefers-reduced-motion:no-preference){
+  .typed::after{content:"";display:inline-block;background:#bd78ff;width:.045em;height:.82em;margin-left:.07em;vertical-align:baseline;animation:blink 1s steps(2,jump-none) infinite}
+  @keyframes blink{to{opacity:0}}
+}
+
 .intro p,#about p{font-size:clamp(18px,1.56vw,30px);letter-spacing:-.025em;line-height:1.35}
 .actions{gap:2vw;margin-top:3vw;font-weight:bold}
 main,footer{padding:0 5vw}
