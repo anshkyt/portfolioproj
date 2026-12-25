@@ -104,7 +104,7 @@ export default function Portfolio() {
         <div className="cards">{projects.map(([Icon,name,date,result,description,stack,liveUrl])=>
           <article key={name}><div className="art"><Icon size={96} strokeWidth={1.4}/><small>{date}</small></div>
             <h3>{name}</h3><strong>{result}</strong><p>{description}</p><small>{stack}</small>
-            {liveUrl && <a className="live-link" href={liveUrl} target="_blank" rel="noopener noreferrer">View live dashboard <ArrowUpRight size={19} aria-hidden="true"/></a>}
+            {liveUrl && <a className="live-link" href={liveUrl} target="_blank" rel="noopener noreferrer">Click to see demo <ArrowUpRight size={19} aria-hidden="true"/></a>}
           </article>)}</div>
       </section>
       <section id="experience"><h2>Experience</h2>
