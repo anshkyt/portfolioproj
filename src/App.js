@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, AudioLines, Pill, ChartSpline, PackageOpen } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, AudioLines, Pill, ChartSpline, PackageOpen, Github } from 'lucide-react';
 
 const projects = [
-  [PackageOpen, 'OrderListify', 'Web app + extension', 'From order email to eBay listing', 'I built a tool that turns order confirmation emails into eBay listing drafts. Sellers can import an email, review the item details and use a Chrome or Edge extension to fill in the listing form before publishing.', 'JavaScript · Node.js · Gmail API · Google OAuth', 'https://orderlistify.com/signin'],
-  [AudioLines, 'Trialo', 'Fall 2026', 'HackRU · Regeneron track winner', 'Scan a QR code to start a voice interview for a clinical trial. I built the branching conversation and mapped synthetic patient answers to screening criteria, flagging uncertain cases for human review.', 'Next.js · TypeScript · Supabase · ElevenLabs', 'https://trialo-regen.netlify.app/portal/sign-in?redirect_url=https%3A%2F%2Ftrialo-regen.netlify.app%2F'],
-  [ChartSpline, 'Intellistock', 'Feb 2026', '36% faster calculations', 'I built a stock analyzer that cleans 30 days of market data and calculates a 14-period relative strength index. Vectorizing the calculation in Pandas cut processing time by 36% compared with a loop.', 'Python · Flask · Pandas · yfinance', 'https://intellistock-ai.vercel.app/'],
-  [Pill, 'MedTrack', 'Dec 2025', '90 days of medication history', 'I built an interactive dashboard that shows how often people take their medication over time. Eight API endpoints handle authenticated requests and validate records before the server calculates adherence.', 'React · Flask · SQLAlchemy · JWT · Chart.js', 'https://medtrack-app-eta.vercel.app/dashboard']
+  [PackageOpen, 'OrderListify', 'Web app + extension', 'From order email to eBay listing', 'I built a tool that turns order confirmation emails into eBay listing drafts. Sellers can import an email, review the item details and use a Chrome or Edge extension to fill in the listing form before publishing.', 'JavaScript · Node.js · Gmail API · Google OAuth', 'https://orderlistify.com/signin', 'https://github.com/anshkyt/orderlistify'],
+  [AudioLines, 'Trialo', 'Fall 2026', 'HackRU · Regeneron track winner', 'Scan a QR code to start a voice interview for a clinical trial. I built the branching conversation and mapped synthetic patient answers to screening criteria, flagging uncertain cases for human review.', 'Next.js · TypeScript · Supabase · ElevenLabs', 'https://trialo-regen.netlify.app/portal/sign-in?redirect_url=https%3A%2F%2Ftrialo-regen.netlify.app%2F', 'https://github.com/anshkyt/Trialo'],
+  [ChartSpline, 'Intellistock', 'Feb 2026', '36% faster calculations', 'I built a stock analyzer that cleans 30 days of market data and calculates a 14-period relative strength index. Vectorizing the calculation in Pandas cut processing time by 36% compared with a loop.', 'Python · Flask · Pandas · yfinance', 'https://intellistock-ai.vercel.app/', 'https://github.com/anshkyt/intellistock-ai'],
+  [Pill, 'MedTrack', 'Dec 2025', '90 days of medication history', 'I built an interactive dashboard that shows how often people take their medication over time. Eight API endpoints handle authenticated requests and validate records before the server calculates adherence.', 'React · Flask · SQLAlchemy · JWT · Chart.js', 'https://medtrack-app-eta.vercel.app/dashboard', 'https://github.com/anshkyt/medtrack-app']
 ];
 
 const jobs = [
@@ -151,10 +151,13 @@ export default function Portfolio() {
     </header>
     <main>
       <section id="work"><h2>Selected projects</h2>
-        <div className="cards">{projects.map(([Icon,name,date,result,description,stack,liveUrl])=>
+        <div className="cards">{projects.map(([Icon,name,date,result,description,stack,liveUrl,repoUrl])=>
           <article key={name}><div className="art"><Icon size={96} strokeWidth={1.4}/><small>{date}</small></div>
             <h3>{name}</h3><strong>{result}</strong><p>{description}</p><small>{stack}</small>
-            {liveUrl && <a className="live-link" href={liveUrl} target="_blank" rel="noopener noreferrer">Click to see demo <ArrowUpRight size={19} aria-hidden="true"/></a>}
+            <div className="project-links">
+              <a className="live-link" href={liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Click to see demo for ${name}`}>Click to see demo <ArrowUpRight size={19} aria-hidden="true"/></a>
+              <a className="live-link" href={repoUrl} target="_blank" rel="noopener noreferrer" aria-label={`View on GitHub: ${name}`}><Github size={18} aria-hidden="true"/> View on GitHub</a>
+            </div>
           </article>)}</div>
       </section>
       <section id="experience"><h2>Experience</h2>

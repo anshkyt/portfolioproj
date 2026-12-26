@@ -89,4 +89,5 @@ strong,summary small{color:#d1a5ff}
     to{opacity:1;transform:translateY(0)}
   }
 }
-.live-link{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:14px;padding:10px 0;color:#d2adff;font-weight:bold}
+.project-links{display:flex;flex-wrap:wrap;column-gap:24px;margin-top:14px}
+.live-link{display:flex;width:fit-content;align-items:center;gap:6px;padding:10px 0;color:#d2adff;font-weight:bold}
