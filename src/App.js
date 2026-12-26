@@ -11,8 +11,8 @@ const projects = [
 const jobs = [
   ['MedLife Pharmacy','Software Developer','May 2025 – Present','I built PostgreSQL models and REST APIs for 1,000+ patient records. Indexing cut retrieval latency by 42%, and batch processing helped reduce prescription turnaround time by 30%. I also automated reconciliation for 100+ daily inventory entries using Java and SQL.'],
   ['Handshake AI','AI Data Trainer','Nov 2025 – Jan 2026','I evaluated 500+ language model responses with Python and structured JSON, identifying factual errors, inconsistent reasoning and missed instructions.'],
-  ['NetServ','Software Engineer','Jul – Aug 2023','I simulated concurrent workloads to find backend bottlenecks, improving system efficiency by 40%. I also traced JavaScript errors and tested fixes for HTML defects.'],
-  ['PALS Learning Center','Software Developer & Tutor','Dec 2022 – Aug 2024','I built a React and Flask platform for 50+ student records. Automated updates cut manual data entry time by 53%, and server-side validation reduced duplicates.']
+  ['NetServ','Software Engineer','Jul 2025 – Aug 2025','I simulated concurrent workloads to find backend bottlenecks, improving system efficiency by 40%. I also traced JavaScript errors and tested fixes for HTML defects.'],
+  ['PALS Learning Center','Software Developer & Tutor','Dec 2024 – Mar 2025','I built a React and Flask platform for 50+ student records. Automated updates cut manual data entry time by 53%, and server-side validation reduced duplicates.']
 ];
 
 function Contact() {
